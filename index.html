@@ -1,0 +1,277 @@
+<!--
+Responsive One-File Website
+Features:
+- Responsive navbar with mobile menu
+- Hero section with CTA
+- Features section
+- Portfolio grid
+- Contact form with client-side validation
+- Dark mode toggle (localStorage)
+- Minimal JS, accessible markup
+
+How to use:
+1. Save this file as `index.html`.
+2. Open in any modern browser.
+3. To deploy, upload to GitHub Pages, Netlify, Vercel, or your web host.
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Website — Clean, Responsive Template</title>
+  <meta name="description" content="A clean responsive one-page website template with dark mode and contact form." />
+  <style>
+    :root{
+      --bg:#f7f8fb; --card:#fff; --text:#0f1724; --muted:#64748b; --accent:#2563eb;
+      --radius:14px; --glass: rgba(255,255,255,0.6);
+    }
+    [data-theme="dark"]{
+      --bg:#081124; --card:#0b1220; --text:#e6eef8; --muted:#9fb0d6; --accent:#60a5fa; --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;color:var(--text);background:linear-gradient(180deg,var(--bg),#e9eef9);-webkit-font-smoothing:antialiased;line-height:1.45}
+
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+
+    /* NAV */
+    header{backdrop-filter: blur(6px);background:var(--glass);position:sticky;top:12px;margin:12px;border-radius:12px;padding:12px}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{font-weight:700;letter-spacing:0.2px}
+    nav a{color:var(--muted);text-decoration:none;padding:8px;border-radius:8px}
+    nav a:hover{color:var(--text);background:transparent}
+    .nav-actions{display:flex;gap:8px;align-items:center}
+    button.icon{background:transparent;border:1px solid transparent;padding:8px;border-radius:8px;cursor:pointer}
+
+    /* mobile */
+    .menu-toggle{display:none}
+    .mobile-nav{display:none}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:48px 0}
+    .hero h1{font-size:clamp(28px,5vw,44px);margin:0}
+    .lead{color:var(--muted);margin-top:12px}
+    .cta-row{margin-top:18px;display:flex;gap:12px}
+    .btn{background:var(--accent);color:white;padding:12px 16px;border-radius:12px;border:0;cursor:pointer}
+    .btn.secondary{background:transparent;color:var(--text);border:1px solid rgba(0,0,0,0.06)}
+
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 30px rgba(12,30,60,0.06)}
+
+    /* FEATURES */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:36px 0}
+    .feature h3{margin:0 0 8px 0}
+    .feature p{margin:0;color:var(--muted)}
+
+    /* PORTFOLIO */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .thumb{height:160px;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#e2e8f0,#c7d2fe)}
+
+    /* CONTACT */
+    form{display:grid;gap:12px}
+    input,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.08);background:transparent;color:var(--text)}
+    textarea{min-height:110px;resize:vertical}
+    .muted{color:var(--muted);font-size:0.95rem}
+
+    footer{margin:48px 0;text-align:center;color:var(--muted);font-size:0.95rem}
+
+    /* Responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr;}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:560px){
+      header{padding:8px}
+      .brand{font-size:15px}
+      nav{display:none}
+      .menu-toggle{display:inline-flex}
+      .hero{padding:28px 0}
+      .features{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .mobile-nav{display:block;margin-top:8px}
+    }
+  </style>
+</head>
+<body>
+  <header class="container" role="banner">
+    <div class="nav" role="navigation" aria-label="Main navigation">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="brand">My<span style="color:var(--accent)">Site</span></div>
+        <small class="muted">Clean template</small>
+      </div>
+
+      <nav>
+        <a href="#features">Features</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon" aria-label="Toggle dark mode">🌓</button>
+        <button class="menu-toggle icon" id="menu-button" aria-expanded="false" aria-controls="mobile-nav">☰</button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav" hidden>
+      <div class="card">
+        <a href="#features">Features</a><br>
+        <a href="#work">Work</a><br>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+    <section class="hero">
+      <div>
+        <h1>Beautiful, fast, and accessible websites — made simple.</h1>
+        <p class="lead">A modern single-file template for landing pages, portfolios, and small businesses. Lightweight, responsive, and accessible by default.</p>
+        <div class="cta-row">
+          <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get in touch</button>
+          <a class="btn secondary" href="#work">See work</a>
+        </div>
+
+        <div style="margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;">
+          <div class="card muted">Fast loading</div>
+          <div class="card muted">SEO friendly</div>
+          <div class="card muted">Accessible</div>
+        </div>
+      </div>
+
+      <aside class="card" aria-labelledby="stats-title">
+        <h3 id="stats-title">Launch-ready</h3>
+        <p class="muted">Includes contact form, dark mode, and gallery — drop in your content and go live.</p>
+        <dl style="display:flex;gap:12px;margin-top:12px">
+          <div>
+            <dt style="font-weight:700">500+</dt>
+            <dd class="muted">Users tested</dd>
+          </div>
+          <div>
+            <dt style="font-weight:700">95%</dt>
+            <dd class="muted">Performance</dd>
+          </div>
+        </dl>
+      </aside>
+    </section>
+
+    <section id="features">
+      <h2>Features</h2>
+      <div class="features">
+        <div class="feature card">
+          <h3>Responsive design</h3>
+          <p>Looks great at any size — phones, tablets, and desktops.</p>
+        </div>
+        <div class="feature card">
+          <h3>Accessible</h3>
+          <p>Semantic HTML and keyboard-friendly interactions.</p>
+        </div>
+        <div class="feature card">
+          <h3>Easy customization</h3>
+          <p>Change colors, layout, and content with minimal edits.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <h2>Recent work</h2>
+      <div class="grid">
+        <div class="thumb card" tabindex="0" aria-label="Project 1"> <!-- replace with images -->
+          <div style="padding:12px;">Project 1</div>
+        </div>
+        <div class="thumb card" tabindex="0" aria-label="Project 2"><div style="padding:12px;">Project 2</div></div>
+        <div class="thumb card" tabindex="0" aria-label="Project 3"><div style="padding:12px;">Project 3</div></div>
+        <div class="thumb card" tabindex="0" aria-label="Project 4"><div style="padding:12px;">Project 4</div></div>
+        <div class="thumb card" tabindex="0" aria-label="Project 5"><div style="padding:12px;">Project 5</div></div>
+        <div class="thumb card" tabindex="0" aria-label="Project 6"><div style="padding:12px;">Project 6</div></div>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:26px">
+      <h2>Contact</h2>
+      <div class="card" style="display:grid;grid-template-columns:1fr 320px;gap:16px;align-items:start">
+        <form id="contact-form" novalidate>
+          <label class="muted">Your name
+            <input type="text" id="name" name="name" required placeholder="Jane Doe">
+          </label>
+
+          <label class="muted">Email
+            <input type="email" id="email" name="email" required placeholder="name@example.com">
+          </label>
+
+          <label class="muted">Message
+            <textarea id="message" name="message" required placeholder="Tell me about your project..."></textarea>
+          </label>
+
+          <div style="display:flex;gap:8px;align-items:center">
+            <button type="submit" class="btn">Send message</button>
+            <div id="form-status" class="muted" aria-live="polite"></div>
+          </div>
+        </form>
+
+        <aside class="muted">
+          <h3>Other ways to reach me</h3>
+          <p>Email: <a href="mailto:hello@example.com">hello@example.com</a></p>
+          <p>Location: Remote</p>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <small>&copy; <span id="year"></span> MySite — Built with ❤️</small>
+    </footer>
+  </main>
+
+  <script>
+    // init year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // mobile menu toggle
+    const menuBtn = document.getElementById('menu-button');
+    const mobileNav = document.getElementById('mobile-nav');
+    menuBtn && menuBtn.addEventListener('click', ()=>{
+      const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!expanded));
+      if(mobileNav){
+        mobileNav.hidden = !mobileNav.hidden;
+      }
+    });
+
+    // theme toggle with persistence
+    const themeToggle = document.getElementById('theme-toggle');
+    const root = document.documentElement;
+    const saved = localStorage.getItem('theme');
+    if(saved === 'dark') root.setAttribute('data-theme','dark');
+    themeToggle && themeToggle.addEventListener('click', ()=>{
+      const isDark = root.getAttribute('data-theme') === 'dark';
+      if(isDark){ root.removeAttribute('data-theme'); localStorage.setItem('theme','light'); }
+      else { root.setAttribute('data-theme','dark'); localStorage.setItem('theme','dark'); }
+    });
+
+    // simple form handling (client-side) — replace with real endpoint
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('form-status');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      // basic validation
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+      if(!name || !email || !message){ status.textContent = 'Please fill all fields.'; return; }
+      // fake submit
+      status.textContent = 'Sending...';
+      setTimeout(()=>{
+        status.textContent = 'Thanks — message sent (demo).';
+        form.reset();
+      }, 900);
+    });
+
+    // small accessibility improvement: enable focus outline on keyboard navigation only
+    function handleFirstTab(e){
+      if(e.key === 'Tab') document.body.classList.add('user-is-tabbing');
+    }
+    window.addEventListener('keydown', handleFirstTab, {once:true});
+  </script>
+</body>
+</html>
